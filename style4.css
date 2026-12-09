@@ -1,0 +1,406 @@
+
+/* =========================
+   BASIC DESIGN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+    color: white;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+.status {
+    background: rgba(255,255,255,0.18);
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    max-width: 1450px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 22px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15,23,42,0.06);
+}
+
+.panel h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+/* =========================
+   QR SCANNER
+========================= */
+
+.scanner-panel {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#reader {
+    width: 100%;
+    min-height: 100px;
+    margin: 15px 0;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#reader video {
+    width: 100% !important;
+    border-radius: 10px;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.danger-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.upload-area {
+    margin-top: 15px;
+}
+
+.upload-btn {
+    display: block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px dashed #93c5fd;
+    padding: 13px;
+    text-align: center;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#qr-file {
+    display: none;
+}
+
+.message {
+    font-size: 13px;
+    color: #64748b;
+    padding: 10px;
+    margin-top: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.manual-area {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 22px;
+    padding-top: 20px;
+}
+
+.manual-area h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.manual-area input {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.manual-area button {
+    width: 100%;
+}
+
+/* =========================
+   MAP
+========================= */
+
+.map-panel {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#spot-count {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+#map {
+    width: 100%;
+    height: 520px;
+    border-radius: 12px;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.map-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   SPOT LIST
+========================= */
+
+.list-panel {
+    grid-column: 1 / -1;
+}
+
+.list-controls {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.spot-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #ffffff;
+}
+
+.spot-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.spot-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.spot-info p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.spot-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.view-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.memo-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-top: 7px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* =========================
+   NUMBERED MAP PIN
+========================= */
+
+.number-pin {
+    background: #2563eb;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    box-shadow: 0 2px 8px #64748b;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+    .header {
+        padding: 20px;
+        gap: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        padding: 0 12px;
+        margin: 15px auto;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .map-panel {
+        order: 2;
+    }
+
+    .scanner-panel {
+        order: 1;
+    }
+
+    .list-panel {
+        order: 3;
+    }
+
+    #map {
+        height: 400px;
+    }
+
+    .spot-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .spot-actions {
+        width: 100%;
+    }
+
+    .spot-actions button {
+        flex: 1;
+    }
+
+    .map-controls button {
+        flex: 1;
+    }
+
+    .status {
+        align-self: flex-start;
+    }
+}

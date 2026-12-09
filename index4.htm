@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRコード地図アプリ</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- 自分のCSS -->
+    <link rel="stylesheet" href="style4.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>📍 QR Map Explorer</h1>
+        <p>QRコードで訪れた場所を記録しよう</p>
+    </div>
+    <span class="status">MY TRAVEL MAP</span>
+</header>
+
+<main class="container">
+
+    <!-- QR Scanner Section -->
+    <section class="panel scanner-panel">
+        <h2>📷 QRコード読み込み</h2>
+        <p class="description">
+            QRコードの画像を選択するか、カメラで読み込んでください。
+        </p>
+
+        <div id="reader"></div>
+
+        <div class="button-group">
+            <button id="start-camera" class="primary-btn">
+                📸 カメラで読み込む
+            </button>
+
+            <button id="stop-camera" class="secondary-btn">
+                カメラ停止
+            </button>
+        </div>
+
+        <div class="upload-area">
+            <label for="qr-file" class="upload-btn">
+                🖼 QR画像を選択
+            </label>
+            <input type="file" id="qr-file" accept="image/*">
+        </div>
+
+        <div id="message" class="message">
+            QRコードを読み込んでください。
+        </div>
+
+        <div class="manual-area">
+            <h3>手動でスポットを追加</h3>
+
+            <input type="text" id="manual-name"
+                placeholder="場所の名前">
+
+            <input type="number" id="manual-lat"
+                placeholder="緯度 (Latitude)" step="any">
+
+            <input type="number" id="manual-lng"
+                placeholder="経度 (Longitude)" step="any">
+
+            <button id="manual-add" class="primary-btn">
+                ＋ スポットを追加
+            </button>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="panel map-panel">
+        <div class="section-heading">
+            <div>
+                <h2>🗺 地図</h2>
+                <p class="description">登録した場所を地図に表示します。</p>
+            </div>
+            <span id="spot-count">0 spots</span>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="map-controls">
+            <button id="current-location" class="primary-btn">
+                📍 現在地
+            </button>
+
+            <button id="show-all" class="secondary-btn">
+                全体を表示
+            </button>
+
+            <button id="show-route" class="secondary-btn">
+                ルート表示
+            </button>
+        </div>
+
+        <div id="gps-message" class="message"></div>
+    </section>
+
+    <!-- Spot List Section -->
+    <section class="panel list-panel">
+        <div class="section-heading">
+            <div>
+                <h2>📋 スポット一覧</h2>
+                <p class="description">
+                    登録した場所を確認できます。
+                </p>
+            </div>
+        </div>
+
+        <div class="list-controls">
+            <button id="sort-near" class="secondary-btn">
+                近い順
+            </button>
+
+            <button id="sort-normal" class="secondary-btn">
+                登録順
+            </button>
+
+            <button id="delete-all" class="danger-btn">
+                すべて削除
+            </button>
+        </div>
+
+        <div id="spot-list">
+            <p class="empty-message">
+                まだスポットが登録されていません。
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>QR Code Map App | HTML・CSS・JavaScript・Leaflet</p>
+    <p>地図データ：国土地理院</p>
+</footer>
+
+<!-- QR Code Library -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<!-- Leaflet Library -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- 自分のJavaScript -->
+<script src="script4.js"></script>
+
+</body>
+</html>
